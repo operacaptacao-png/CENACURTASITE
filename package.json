@@ -1,0 +1,12 @@
+{
+  "name": "cenacurta-institucional",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional CenaCurta Audiovisual e painel de contatos",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
