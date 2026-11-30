@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#261d1c">
+<title>CenaCurta — Administração</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#281b1a;--peach:#f7d4b8;--red:#fa363b;--line:#ebd5c6;--light:#fffaf6}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font-family:Manrope,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{display:flex;align-items:center;gap:18px;background:var(--peach);padding:22px clamp(20px,6vw,80px)}header .symbol{display:grid;place-items:center;background:#fa3339;color:#fff;font-size:30px;width:55px;height:55px;border-radius:50%;font-weight:800}header .brand{flex:1}header small{display:block;font-size:10px;font-weight:800;letter-spacing:.14em}header strong{font-size:18px;font-weight:500}header a{font-size:12px;text-decoration:none;font-weight:700}
+main{min-height:75vh}#login{max-width:620px;margin:85px auto;padding:0 24px}.eyebrow{font-size:10px;color:var(--red);letter-spacing:.18em;font-weight:800}
+h1{font-weight:500;font-size:clamp(36px,5vw,70px);line-height:1.1;letter-spacing:-.07em;margin:20px 0}h1 em{color:var(--red);font-style:normal}
+p.note{line-height:1.7;color:#7c5d54;font-size:14px}
+form{display:grid;gap:16px;background:#fff;border:1px solid var(--line);margin-top:30px;padding:28px}label{font-size:12px;font-weight:700}
+input,select{border:1px solid #dcc3b3;padding:14px;background:#fffaf5;color:var(--ink)}form button{background:var(--ink);color:white;border:0;padding:18px;text-align:left;font-weight:800;letter-spacing:.13em}
+.status{font-size:12px;color:#ac473c;min-height:18px}
+#dashboard{max-width:1280px;padding:55px 24px 110px;margin:auto}
+.topline{display:flex;align-items:start;justify-content:space-between;gap:24px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-block:1px solid var(--line);padding:20px 0}.actions .count{margin-right:auto}
+.actions button,.topline button{background:#fff;border:1px solid var(--line);padding:13px;font-size:12px;font-weight:700}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.lead{background:#fff;border:1px solid var(--line);padding:26px;min-width:0}.lead-top{display:flex;justify-content:space-between;gap:14px}.lead h2{font-size:22px;margin:0}.date{font-size:10px;color:#92766a}.subject{color:#d33735;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin:12px 0}.message{white-space:pre-wrap;line-height:1.8;font-size:13px;color:#483a34}.contact{font-size:12px;display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.contact a{overflow-wrap:anywhere}.lead-bottom{border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;gap:15px}.lead-bottom select{padding:9px}.lead-bottom button{color:#ab3b35;background:none;border:0;font-size:11px;font-weight:700}
+.empty{padding:70px 20px;text-align:center;color:#97786b;grid-column:1/-1;border:1px dashed #dfc4b1}
+@media(max-width:800px){#cards{grid-template-columns:1fr}.topline{display:block}.actions .count{width:100%}header{padding:18px}header a{font-size:10px}.lead{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="symbol" aria-hidden="true">◉</div><div class="brand"><small>CENACURTA AUDIOVISUAL</small><strong>Administração</strong></div><a href="./index.html">Voltar ao site ↗</a></header>
+<main>
+<section id="login"><span class="eyebrow">ÁREA RESTRITA</span><h1>Conversas que<br><em>começam aqui.</em></h1><p class="note">Entre com sua senha para visualizar os contatos enviados pelo site.</p>
+<form id="login-form"><label for="password">Senha administrativa</label><input id="password" type="password" required minlength="12" autocomplete="current-password"><button type="submit">ENTRAR ↗</button><p id="login-feedback" class="status" role="status" aria-live="polite"></p></form></section>
+<section id="dashboard" hidden><div class="topline"><div><span class="eyebrow">PAINEL CENACURTA</span><h1>Seus <em>contatos.</em></h1></div><button id="logout">Sair da conta</button></div>
+<div class="actions"><div class="count"><strong id="count">0</strong> contatos recebidos</div>
+<label for="filter">Filtrar</label><select id="filter"><option value="">Todos</option><option value="novo">Novos</option><option value="em contato">Em contato</option><option value="concluído">Concluídos</option></select>
+<button id="reload">Atualizar ↻</button><button id="csv">Exportar CSV ↓</button></div>
+<p id="dashboard-feedback" class="status" role="status" aria-live="polite"></p><div id="cards"></div></section>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const $status=$('#dashboard-feedback'),$login=$('#login-feedback');let leads=[];
+async function api(action,opts={}){
+ const r=await fetch('/api/admin?action='+encodeURIComponent(action),{credentials:'same-origin',cache:'no-store',...opts});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(data.message||'Operação indisponível');
+ return data;
+}
+function message(el,msg){el.textContent=msg||'';}
+function body(obj){return {headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)};}
+async function refresh(){
+ message($status,'Carregando…');
+ try{leads=(await api('leads')).leads||[];render();message($status,'');}
+ catch(e){message($status,e.message);}
+}
+async function dashboard(){$('#login').hidden=true;$('#dashboard').hidden=false;await refresh();}
+$('#login-form').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('#login-form button');btn.disabled=true;message($login,'Verificando…');
+ try{await api('login',{method:'POST',...body({password:$('#password').value})});$('#password').value='';message($login,'');await dashboard();}
+ catch(err){message($login,err.message);}
+ finally{btn.disabled=false;}
+});
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function render(){
+ const filter=$('#filter').value;$('#count').textContent=leads.length;const list=$('#cards');list.replaceChildren();
+ const visible=leads.filter(l=>!filter||l.status===filter);
+ if(!visible.length){list.append(node('p','empty','Nenhum contato encontrado.'));return;}
+ for(const l of visible){
+ const card=node('article','lead'),top=node('div','lead-top');
+ top.append(node('h2','',l.name),node('span','date',new Date(l.createdAt).toLocaleString('pt-BR')));
+ const subject=node('div','subject',l.subject),paragraph=node('p','message',l.message);
+ const contact=node('div','contact'),email=node('a','',l.email);
+ email.href='mailto:'+encodeURIComponent(l.email);contact.append(email);
+ if(l.phone)contact.append(node('span','',l.phone));
+ const bottom=node('div','lead-bottom'),select=node('select');
+ select.setAttribute('aria-label','Status de '+l.name);
+ for(const state of ['novo','em contato','concluído']){const opt=node('option','',state);opt.value=state;select.append(opt);}
+ select.value=l.status;
+ select.addEventListener('change',async()=>{
+  select.disabled=true;const old=l.status;
+  try{await api('status',{method:'PATCH',...body({id:l.id,status:select.value})});l.status=select.value;message($status,'Status atualizado.');}
+  catch(e){select.value=old;message($status,e.message);}
+  finally{select.disabled=false;}
+ });
+ const del=node('button','', 'Excluir contato');
+ del.addEventListener('click',async()=>{
+  if(!confirm('Excluir permanentemente o contato de '+l.name+'?'))return;
+  try{await api('remove',{method:'DELETE',...body({id:l.id})});leads=leads.filter(x=>x.id!==l.id);render();message($status,'Contato excluído.');}
+  catch(e){message($status,e.message);}
+ });
+ bottom.append(select,del);card.append(top,subject,paragraph,contact,bottom);list.append(card);
+ }
+}
+$('#filter').addEventListener('change',render);
+$('#reload').addEventListener('click',refresh);
+$('#logout').addEventListener('click',async()=>{try{await api('logout',{method:'POST'});}catch{}$('#dashboard').hidden=true;$('#login').hidden=false;leads=[];message($login,'Sessão encerrada.');});
+$('#csv').addEventListener('click',()=>{
+ const columns=['Data','Nome','Email','Telefone','Assunto','Mensagem','Status'];
+ const rows=leads.map(l=>[l.createdAt,l.name,l.email,l.phone,l.subject,l.message,l.status]);
+ const safe=v=>{let s=String(v??'').replace(/[\r\n]+/g,' ');if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const csv='\ufeff'+[columns,...rows].map(row=>row.map(safe).join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='cenacurta-contatos.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+api('session').then(r=>{if(r.authenticated)dashboard();}).catch(e=>message($login,e.message));
+})();
+</script>
+</body>
+</html>
