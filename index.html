@@ -423,6 +423,21 @@ body{font-family:var(--ui)!important;}
   .portfolio-more strong{font-size:clamp(29px,9vw,45px)}
 }
 </style>
+<style id="cenacurta-colaboradores-fotos">
+/* Retratos oficiais enviados pela equipe. O arquivo otimizado tem três painéis
+   na ordem Bruno, Revson, Katiane; cada perfil revela o respectivo retrato. */
+.profile-photo{
+ background-image:url('/assets/colaboradores.webp')!important;
+ background-size:300% 100%!important;
+ background-repeat:no-repeat!important;
+ border:1px solid #f2c1a350;
+}
+.profile-photo[data-photo="bruno-mendes"]{background-position:0% 50%!important}
+.profile-photo[data-photo="revson-costa"]{background-position:50% 50%!important}
+.profile-photo[data-photo="katiane-brito"]{background-position:100% 50%!important}
+.profile-photo>span{display:none!important}
+.profile-photo::after{inset:16px;border:1px solid rgba(255,252,247,.25)}
+</style>
 </head>
 <body>
   <!-- O vídeo de abertura conduz à vitrine; falhas de mídia não bloqueiam a navegação. -->
@@ -491,15 +506,15 @@ body{font-family:var(--ui)!important;}
       <div id="people-profiles" class="people-profiles" hidden>
         <button class="back-to-team" type="button" id="back-to-team"><span aria-hidden="true">←</span> VOLTAR AOS COLABORADORES</button>
         <article class="person-profile" id="profile-revson" hidden>
-          <div class="profile-photo" data-photo="revson-costa"><span class="photo-cross">+</span><span>RETRATO / REVSON COSTA<br>FOTOGRAFIA EM BREVE</span></div>
+          <div class="profile-photo" data-photo="revson-costa" role="img" aria-label="Fotografia de Revson Costa"><span class="photo-cross">+</span><span>RETRATO / REVSON COSTA<br>FOTOGRAFIA EM BREVE</span></div>
           <div class="profile-copy"><span class="profile-tag">01 / DIREÇÃO · ROTEIRO · FOTOGRAFIA</span><h2>Revson<br><em>Costa.</em></h2><p>Entre o teatro e o cinema, Revson construiu uma maneira de contar histórias que transita por diferentes linguagens. Seu olhar reúne a sensibilidade da atuação, a construção da imagem e o interesse pelas narrativas que revelam pessoas, lugares e experiências.</p><p>De obras documentais como <i>Griô — Vozes que Ressoam</i> e <i>Desnude — Desmistificando a Musa</i> a curtas como <i>Janela Velha</i> e <i>Bertha</i>, seu trabalho percorre diferentes formas de expressão. Na direção, no roteiro ou na montagem, encontra no audiovisual um espaço para transformar ideias em histórias.</p><div class="profile-work"><span>TRABALHOS EM DESTAQUE</span>Griô — Vozes que Ressoam / Janela Velha / Bertha</div></div>
         </article>
         <article class="person-profile" id="profile-katiane" hidden>
-          <div class="profile-photo" data-photo="katiane-brito"><span class="photo-cross">+</span><span>RETRATO / KATIANE BRITO<br>FOTOGRAFIA EM BREVE</span></div>
+          <div class="profile-photo" data-photo="katiane-brito" role="img" aria-label="Fotografia de Katiane Brito"><span class="photo-cross">+</span><span>RETRATO / KATIANE BRITO<br>FOTOGRAFIA EM BREVE</span></div>
           <div class="profile-copy"><span class="profile-tag">02 / DIREÇÃO · PRODUÇÃO · ROTEIRO</span><h2>Katiane<br><em>Brito.</em></h2><p>Para Katiane, criar também é aproximar pessoas, ideias e possibilidades. Sua trajetória nasce do encontro entre comunicação, cultura e audiovisual, com uma atuação que combina sensibilidade artística e capacidade de realização.</p><p>À frente de projetos como <i>Desnude — Desmistificando a Musa</i> e em produções como <i>Griô — Vozes que Ressoam</i> e <i>Malabarista</i>, participa da construção de narrativas que valorizam diferentes vozes e expressões. Seu trabalho atravessa a direção, o roteiro e a produção, conectando a criação artística às pessoas que a tornam possível.</p><div class="profile-work"><span>TRABALHOS EM DESTAQUE</span>Desnude / Griô — Vozes que Ressoam / Malabarista</div></div>
         </article>
         <article class="person-profile" id="profile-bruno" hidden>
-          <div class="profile-photo" data-photo="bruno-mendes"><span class="photo-cross">+</span><span>RETRATO / BRUNO MENDES<br>FOTOGRAFIA EM BREVE</span></div>
+          <div class="profile-photo" data-photo="bruno-mendes" role="img" aria-label="Fotografia de Bruno Mendes"><span class="photo-cross">+</span><span>RETRATO / BRUNO MENDES<br>FOTOGRAFIA EM BREVE</span></div>
           <div class="profile-copy"><span class="profile-tag">03 / MÚSICA · TRILHA SONORA · DESIGN DE SOM</span><h2>Bruno<br><em>Mendes.</em></h2><p>A música é o ponto de partida de Bruno Mendes. Entre palcos, estúdios e diferentes projetos musicais, desenvolveu uma relação com o som que ultrapassa a composição e encontra novas possibilidades na linguagem audiovisual.</p><p>Sua atuação em trabalhos como <i>Desnude — Desmistificando a Musa</i>, <i>Rua de Aurora</i> e <i>Deixa pra Amanhã</i> revela essa aproximação entre música e imagem. Para Bruno, o som participa da narrativa: cria atmosferas, acompanha emoções e ajuda a dar identidade às histórias que chegam à tela.</p><div class="profile-work"><span>TRABALHOS EM DESTAQUE</span>Desnude / Rua de Aurora / Deixa pra Amanhã</div></div>
         </article>
       </div>
