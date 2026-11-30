@@ -851,7 +851,7 @@ body{font-family:var(--ui)!important;}
 /* Mantém a foto original atual enquanto a nova imagem não estiver disponível.
    Não altera as fotografias nem cria versões artificiais. */
 (()=>{
- const names={"revson-costa":"revson.webp","katiane-brito":"katiane.webp","bruno-mendes":"bruno.webp"};
+ const names={"revson-costa":"revson.avif","katiane-brito":"katiane.avif","bruno-mendes":"bruno.avif"};
  for(const [name,file] of Object.entries(names)){
   const el=document.querySelector('[data-photo="'+name+'"]');
   if(!el)continue;
