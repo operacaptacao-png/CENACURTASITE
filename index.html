@@ -438,6 +438,48 @@ body{font-family:var(--ui)!important;}
 .profile-photo>span{display:none!important}
 .profile-photo::after{inset:16px;border:1px solid rgba(255,252,247,.25)}
 </style>
+
+<style id="cenacurta-servicos-form-acessivel">
+/* Áreas de atuação — apresentação clara e separada. */
+.cc-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:31px 0 35px}
+.cc-service{min-width:0;padding:17px 0 16px;border-top:1px solid rgba(73,43,33,.24);display:flex;flex-direction:column;gap:8px}
+.cc-service strong{font-family:'Manrope',Arial,sans-serif;font-size:11px;font-weight:800;line-height:1.35;letter-spacing:.055em;color:#7b3530}
+.cc-service span{font-family:'Manrope',Arial,sans-serif;font-size:12px;line-height:1.55;font-weight:500;color:#4d332c}
+@media(max-width:1080px){.cc-services{grid-template-columns:1fr;gap:0;margin:26px 0}}
+@media(max-width:650px){.cc-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.cc-service strong{font-size:10px}.cc-service span{font-size:11px}}
+@media(max-width:390px){.cc-services{grid-template-columns:1fr}}
+/* Corrige o preenchimento preto causado pelo color-scheme escuro global e o
+   menu nativo de seleção em navegadores Windows/Chrome e dispositivos móveis. */
+#contato,.contact-form-panel,.contact-form-panel form{color-scheme:light}
+.contact-form-panel input:not([type="checkbox"]),
+.contact-form-panel select,
+.contact-form-panel textarea{
+  background-color:#fff9f4!important;
+  color:#2c211e!important;
+  -webkit-text-fill-color:#2c211e;
+  caret-color:#2c211e;
+  border-radius:5px 5px 0 0;
+  padding:13px 10px!important;
+  transition:background-color .18s,border-color .18s,box-shadow .18s;
+}
+.contact-form-panel input:not([type="checkbox"]):focus,
+.contact-form-panel select:focus,.contact-form-panel textarea:focus{
+  background-color:#ffffff!important;
+  color:#231a17!important;
+  -webkit-text-fill-color:#231a17;
+  border-bottom:2px solid #c13f37!important;
+  box-shadow:0 4px 14px rgba(122,61,44,.07);
+}
+.contact-form-panel select option{background-color:#fff9f4!important;color:#241c19!important}
+.contact-form-panel input::placeholder,.contact-form-panel textarea::placeholder{
+  color:#886d62!important;-webkit-text-fill-color:#886d62;
+}
+.contact-form-panel input:-webkit-autofill,
+.contact-form-panel input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#241c19!important;
+  box-shadow:inset 0 0 0 1000px #fff9f4!important;
+}
+</style>
 </head>
 <body>
   <!-- O vídeo de abertura conduz à vitrine; falhas de mídia não bloqueiam a navegação. -->
@@ -532,7 +574,15 @@ body{font-family:var(--ui)!important;}
     </section>
 
     <section id="contato" class="page-section contact-page" hidden aria-label="Contato CenaCurta">
-      <div class="contact-intro"><span class="section-label">CENACURTA / CONTATO</span><h2>Tem uma<br><em>história</em> para<br>contar?</h2><p>Uma ideia, um filme, uma campanha. Conta pra gente o que você imagina. Podemos construir juntos.</p>
+      <div class="contact-intro"><span class="section-label">CENACURTA / CONTATO</span><h2>Tem uma<br><em>história</em> para<br>contar?</h2><p>Do primeiro roteiro à última imagem, reunimos diferentes olhares para dar vida ao seu projeto.</p>
+        <div class="cc-services" aria-label="O que fazemos">
+          <div class="cc-service"><strong>01 / FILMES & DOCUMENTÁRIOS</strong><span>Ficção, narrativas documentais e projetos audiovisuais autorais.</span></div>
+          <div class="cc-service"><strong>02 / PUBLICIDADE & CONTEÚDO</strong><span>Campanhas, vídeos institucionais e conteúdos para marcas e artistas.</span></div>
+          <div class="cc-service"><strong>03 / VIDEOCLIPES</strong><span>Criação, direção, captação e montagem de obras musicais.</span></div>
+          <div class="cc-service"><strong>04 / ROTEIRO & DIREÇÃO</strong><span>Desenvolvimento de ideias, dramaturgia e condução criativa.</span></div>
+          <div class="cc-service"><strong>05 / FOTOGRAFIA & PÓS-PRODUÇÃO</strong><span>Construção de imagem, edição e finalização audiovisual.</span></div>
+          <div class="cc-service"><strong>06 / TRILHA & SOM</strong><span>Composição, direção musical, trilha sonora e design de som.</span></div>
+        </div>
         <a class="whatsapp-link" href="https://wa.me/557592485599?text=Ol%C3%A1%20%21%20Gostaria%20de%20saber%20como%20podemos%20trabalhar%20em%20um%20projeto%20juntos%20%3F" target="_blank" rel="noopener noreferrer">CONVERSAR PELO WHATSAPP <span aria-hidden="true">↗</span></a>
         <a class="contact-social" href="https://www.instagram.com/cenacurta_audiovisual/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
       </div>
