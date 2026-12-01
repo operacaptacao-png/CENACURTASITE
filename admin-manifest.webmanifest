@@ -1,0 +1,19 @@
+{
+  "name": "CenaCurta — Administração",
+  "short_name": "CenaCurta Admin",
+  "description": "Painel privado de contatos e cadastros CenaCurta",
+  "id": "/admin.html",
+  "start_url": "/admin.html",
+  "scope": "/admin.html",
+  "display": "standalone",
+  "background_color": "#fffaf6",
+  "theme_color": "#281b1a",
+  "icons": [
+    {
+      "src": "/assets/admin-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
