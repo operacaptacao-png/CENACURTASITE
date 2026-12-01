@@ -1,6 +1,7 @@
 'use strict';
 const crypto=require('node:crypto');
 const {redis,send,sameOrigin,payload,limited}=require('./_lib');
+const {notifyNewContact}=require('./_push');
 const subjects=new Set(['Projeto audiovisual','Publicidade e conteúdo','Documentário ou filme','Parceria artística','Outro assunto']);
 const clean=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
 module.exports=async function handler(req,res){
@@ -18,6 +19,8 @@ module.exports=async function handler(req,res){
   const now=new Date().toISOString();
   const lead={id,name,email,phone,subject,message,createdAt:now,status:'novo'};
   await redis([['SET','cenacurta:lead:'+id,JSON.stringify(lead)],['ZADD','cenacurta:leads',Date.now(),id]]);
+  // O cadastro foi persistido; uma falha de push nunca impede o envio.
+  try{await notifyNewContact();}catch(e){console.error('push notify:',e.message);}
   return send(res,201,{ok:true});
  }catch(e){
   if(e.message.startsWith('Dados'))return send(res,400,{message:e.message});
