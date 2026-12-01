@@ -156,3 +156,25 @@
 @media(prefers-reduced-motion:reduce){
  #galeria .ccg-track,#galeria .ccg-slide-copy{transition:none}
 }
+
+/* Revelação fotográfica: imagem inicialmente opaca em P&B, revelada no hover. */
+@media (hover:hover) and (pointer:fine) {
+ #galeria .ccg-slide-photo img {
+  filter:grayscale(1) brightness(.64) contrast(.93);
+  opacity:.72;
+  transform:scale(1);
+  transition:filter .75s ease,opacity .75s ease,transform .9s ease;
+ }
+ #galeria .ccg-slide-photo:hover img,
+ #galeria .ccg-slide-photo:focus-visible img {
+  filter:grayscale(0) brightness(1) contrast(1);
+  opacity:1;
+  transform:scale(1.018);
+ }
+}
+@media (hover:none), (pointer:coarse) {
+ #galeria .ccg-slide-photo img {filter:none;opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce) {
+ #galeria .ccg-slide-photo img {transition:none}
+}
