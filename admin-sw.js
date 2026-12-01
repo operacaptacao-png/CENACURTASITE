@@ -5,8 +5,8 @@ self.addEventListener('push', event => {
  try{data=event.data?event.data.json():{}}catch{}
  event.waitUntil(self.registration.showNotification('CenaCurta Admin',{
   body:'Um novo cadastro foi recebido. Abra o painel para conferir.',
-  icon:'/assets/admin-icon.svg',
-  badge:'/assets/admin-icon.svg',
+  icon:'/assets/admin-icon-192.png',
+  badge:'/assets/admin-icon-192.png',
   tag:'cenacurta-novo-cadastro',
   renotify:true,
   data:{url:'/admin.html'}
