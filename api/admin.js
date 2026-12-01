@@ -1,6 +1,7 @@
 'use strict';
 const crypto=require('node:crypto');
 const {redis,send,sameOrigin,payload,limited,authConfig,cookieValue,isAdmin,adminCookie}=require('./_lib');
+const push=require('./_push');
 const validStatus=new Set(['novo','em contato','concluído']);
 function safeEqual(a,b){
  const aa=crypto.createHash('sha256').update(a).digest();
@@ -25,6 +26,17 @@ module.exports=async function handler(req,res){
   if(!isAdmin(req))return send(res,401,{message:'Acesso restrito. Faça login.'});
   if(action==='logout'&&req.method==='POST'){
     res.setHeader('Set-Cookie',adminCookie('',0));
+    return send(res,200,{ok:true});
+  }
+  if(action==='push-key'&&req.method==='GET')return send(res,200,{publicKey:push.publicKey()});
+  if(action==='push-subscribe'&&req.method==='POST'){
+    const b=payload(req,5000);
+    await push.subscribe(b.subscription);
+    return send(res,200,{ok:true});
+  }
+  if(action==='push-unsubscribe'&&req.method==='POST'){
+    const b=payload(req,5000);
+    await push.unsubscribe(b.endpoint);
     return send(res,200,{ok:true});
   }
   if(action==='leads'&&req.method==='GET'){
