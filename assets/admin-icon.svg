@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CenaCurta">
+<rect width="512" height="512" rx="112" fill="#281b1a"/>
+<circle cx="256" cy="256" r="172" fill="#f7d4b8"/>
+<circle cx="256" cy="256" r="110" fill="#fa363b"/>
+<circle cx="256" cy="256" r="55" fill="#281b1a"/>
+<path d="M244 90h24v73h-24zM244 349h24v73h-24zM90 244h73v24H90zM349 244h73v24h-73z" fill="#281b1a"/>
+</svg>
