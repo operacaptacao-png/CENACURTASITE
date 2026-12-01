@@ -51,3 +51,34 @@ test('admin login lists, updates and deletes leads',async()=>{
  r=response();await admin(req('DELETE','/api/admin?action=remove',{id},cookie),r);assert.equal(r.statusCode,200);
  r=response();await admin(req('GET','/api/admin?action=leads',{},cookie),r);assert.equal(r.payload.leads.length,0);
 });
+
+test('push subscription requires login and validated service endpoint',async()=>{
+ const push=require('../api/_push');
+ assert.throws(()=>push.validate({endpoint:'https://127.0.0.1/private',keys:{p256dh:'a'.repeat(87),auth:'b'.repeat(22)}}),/não autorizado/);
+ let result=response();
+ await admin(req('GET','/api/admin?action=push-key'),result);
+ assert.equal(result.statusCode,401);
+ result=response();
+ await admin(req('POST','/api/admin?action=push-subscribe',{subscription:{}}),result);
+ assert.equal(result.statusCode,401);
+ result=response();
+ await admin(req('POST','/api/admin?action=login',{password:process.env.CENACURTA_ADMIN_PASSWORD}),result);
+ const cookie=result.headers['set-cookie'].split(';')[0];
+ result=response();
+ await admin(req('GET','/api/admin?action=push-key',{},cookie),result);
+ assert.equal(result.statusCode,200);
+ assert.equal(result.payload.publicKey,null);
+ process.env.CENACURTA_VAPID_PUBLIC_KEY='test-public-key';
+ process.env.CENACURTA_VAPID_PRIVATE_KEY='test-private-key';
+ process.env.CENACURTA_VAPID_SUBJECT='mailto:admin@example.com';
+ const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/test-push',keys:{p256dh:'a'.repeat(87),auth:'b'.repeat(22)}};
+ result=response();
+ await admin(req('POST','/api/admin?action=push-subscribe',{subscription},cookie),result);
+ assert.equal(result.statusCode,200);
+ result=response();
+ await admin(req('POST','/api/admin?action=push-unsubscribe',{endpoint:subscription.endpoint},cookie),result);
+ assert.equal(result.statusCode,200);
+ delete process.env.CENACURTA_VAPID_PUBLIC_KEY;
+ delete process.env.CENACURTA_VAPID_PRIVATE_KEY;
+ delete process.env.CENACURTA_VAPID_SUBJECT;
+});
