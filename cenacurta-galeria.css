@@ -119,3 +119,40 @@
  #parceiros .ccp-grid{grid-template-columns:1fr}
  #galeria .ccg-scene-grid .ccg-card{min-height:255px;aspect-ratio:5/4}
 }
+
+
+/* CenaCurta: carrossel horizontal editorial — novembro de 2026 */
+#galeria .ccg-grid{display:block;max-width:1440px}
+#galeria .ccg-carousel{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:clamp(8px,2vw,22px);align-items:center;width:100%;outline-offset:5px}
+#galeria .ccg-viewport{overflow:hidden;min-width:0}
+#galeria .ccg-track{display:flex;align-items:stretch;transition:transform .52s cubic-bezier(.2,.75,.25,1);will-change:transform}
+#galeria .ccg-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:clamp(24px,4vw,70px);align-items:center}
+#galeria .ccg-slide-photo{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(360px,50vw,610px);padding:0;border:1px solid #f9c4ad24;background:#1f181b;border-radius:6px;overflow:hidden;cursor:zoom-in}
+#galeria .ccg-slide-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:none;opacity:1;transform:none}
+#galeria .ccg-slide-copy{min-width:0;opacity:0;transform:translateY(15px);transition:opacity .42s ease .16s,transform .42s ease .16s}
+#galeria .ccg-slide.is-active .ccg-slide-copy{opacity:1;transform:none}
+#galeria .ccg-slide-copy h3{font-family:var(--display)!important;font-size:clamp(31px,4.1vw,66px);font-weight:400!important;line-height:.99!important;letter-spacing:-.025em!important;color:#fff8ed;margin:0 0 24px}
+#galeria .ccg-slide-copy p{font-family:var(--ui,'Manrope',Arial,sans-serif);font-size:clamp(15px,1.4vw,19px);line-height:1.75;color:#efd8cd;margin:0;max-width:38ch}
+#galeria .ccg-arrow{display:grid;place-items:center;border:1px solid #f1c7b75c;border-radius:100%;width:clamp(42px,4.2vw,60px);height:clamp(42px,4.2vw,60px);background:#422e32;color:#fff8ed;font-family:Arial,sans-serif;font-size:42px;font-weight:200;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+#galeria .ccg-arrow:hover{background:#8d504c;transform:scale(1.055)}
+#galeria .ccg-arrow:focus-visible{outline:3px solid #ffc5a9;outline-offset:3px}
+#galeria .ccg-intro h2,#parceiros .ccp-heading h2{font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:.95!important}
+#parceiros .ccp-heading h2{line-height:.99!important}
+@media(max-width:920px){
+ #galeria .ccg-slide{grid-template-columns:1fr;gap:25px}
+ #galeria .ccg-slide-photo{height:clamp(310px,47vw,480px)}
+ #galeria .ccg-slide-copy{padding:0 4px;min-height:130px}
+ #galeria .ccg-slide-copy h3{margin-bottom:11px}
+}
+@media(max-width:600px){
+ #galeria .ccg-carousel{grid-template-columns:40px minmax(0,1fr) 40px;gap:5px}
+ #galeria .ccg-arrow{width:37px;height:37px;font-size:31px}
+ #galeria .ccg-slide-photo{height:clamp(230px,70vw,370px)}
+ #galeria .ccg-slide-copy{min-height:165px}
+ #galeria .ccg-slide-copy h3{font-size:clamp(26px,7.4vw,38px)}
+ #galeria .ccg-slide-copy p{font-size:14px}
+ .gallery-page .ccg-intro{margin-bottom:35px}
+}
+@media(prefers-reduced-motion:reduce){
+ #galeria .ccg-track,#galeria .ccg-slide-copy{transition:none}
+}
