@@ -104,3 +104,18 @@
 @media(hover:none){
  #galeria .ccg-card img{filter:none;opacity:1}
 }
+
+/* Parceiros expansíveis em duas colunas, fotografias com proporções preservadas. */
+#parceiros .ccp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#parceiros .ccp-card:nth-child(4n+1){background:#3b2627}
+#parceiros .ccp-card:nth-child(4n+2){background:#824a43}
+#parceiros .ccp-card:nth-child(4n+3){background:#241c1e}
+#parceiros .ccp-card:nth-child(4n){background:#60443e}
+#parceiros .ccp-card{min-height:340px}
+#parceiros .ccp-card h3{margin-top:10px}
+#galeria .ccg-scene-grid .ccg-card{min-height:315px}
+#galeria .ccg-card img{object-fit:contain}
+@media(max-width:700px){
+ #parceiros .ccp-grid{grid-template-columns:1fr}
+ #galeria .ccg-scene-grid .ccg-card{min-height:255px;aspect-ratio:5/4}
+}
