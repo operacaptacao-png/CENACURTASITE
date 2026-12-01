@@ -5,42 +5,46 @@ const photos=[{"src":"data:image/webp;base64,UklGRoR+AABXRUJQVlA4IHh+AAAQsgKdASr
 
 const grid=document.getElementById('ccg-grid');
 if(!grid)return;
-const chapters=[
-  {name:'Cenas em movimento',eyebrow:'01 / GRAVAÇÃO',detail:'A claquete anuncia, o som escuta, a luz se ajeita. E, de repente, o set vira história.',indices:[10,0,1,2]},
-  {name:'Por trás da câmera',eyebrow:'02 / OLHARES',detail:'As mãos que seguram o quadro, os olhos que encontram a luz e a conversa que salva um take.',indices:[3,4,5,7,6]},
-  {name:'Antes do primeiro “ação!”',eyebrow:'03 / PREPARAÇÃO',detail:'Um roteiro, um espaço e aquela ideia que ainda não sabe que vai virar cena.',indices:[8,9]}
-];
+// Mantém todas as fotos, na mesma ordem editorial, sem títulos de capítulos nem contadores.
+const sequence=[10,0,1,2,3,4,5,7,6,8,9];
+const ordered=sequence.map(i=>photos[i]).filter(Boolean);
+grid.setAttribute('aria-roledescription','carrossel');
+grid.setAttribute('aria-label','Fotos dos bastidores CenaCurta');
+const carousel=document.createElement('div');carousel.className='ccg-carousel';carousel.tabIndex=0;
+const viewport=document.createElement('div');viewport.className='ccg-viewport';
+const track=document.createElement('div');track.className='ccg-track';
+const prev=document.createElement('button');prev.type='button';prev.className='ccg-arrow ccg-prev';prev.textContent='‹';prev.setAttribute('aria-label','Foto anterior');
+const next=document.createElement('button');next.type='button';next.className='ccg-arrow ccg-next';next.textContent='›';next.setAttribute('aria-label','Próxima foto');
+const live=document.createElement('span');live.className='sr-only';live.setAttribute('role','status');live.setAttribute('aria-live','polite');
 const dialog=document.createElement('dialog');dialog.className='ccg-lightbox';dialog.setAttribute('aria-label','Fotografia ampliada');
-const close=document.createElement('button');close.type='button';close.className='ccg-close';close.setAttribute('aria-label','Fechar fotografia');close.textContent='×';
+const close=document.createElement('button');close.type='button';close.className='ccg-close';close.textContent='×';close.setAttribute('aria-label','Fechar fotografia');
 const figure=document.createElement('figure'),full=document.createElement('img'),caption=document.createElement('figcaption');
 full.alt='';figure.append(full,caption);dialog.append(close,figure);document.body.append(dialog);
 close.addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-let order=0;
-chapters.forEach((chapter,chapterIdx)=>{
- const section=document.createElement('section');section.className='ccg-chapter'+(chapter.indices.length<=2?' ccg-chapter--small':'');
- const heading=document.createElement('div');heading.className='ccg-chapter-title';
- const titles=document.createElement('div');
- const small=document.createElement('small');small.textContent=chapter.eyebrow;
- const title=document.createElement('h3');title.textContent=chapter.name;
- const description=document.createElement('p');description.textContent=chapter.detail;
- const count=document.createElement('span');count.className='ccg-chapter-count';count.textContent=String(chapter.indices.length).padStart(2,'0')+' REGISTROS';
- titles.append(small,title,description);heading.append(titles,count);
- const collection=document.createElement('div');collection.className='ccg-scene-grid';
- chapter.indices.forEach((index)=>{
-  const p=photos[index];if(!p)return;
-  order++;
-  const button=document.createElement('button');button.type='button';button.className='ccg-card';
-  button.style.setProperty('--ccg-photo','url("'+p.src+'")');
-  button.setAttribute('aria-label','Ampliar foto '+order+': '+p.title);
-  const img=document.createElement('img');img.src=p.src;img.alt=p.alt;img.loading='lazy';img.decoding='async';
-  const info=document.createElement('div');info.className='ccg-caption';
-  const small=document.createElement('small');small.textContent=String(order).padStart(2,'0')+' / CENACURTA';
-  const strong=document.createElement('strong');strong.textContent=p.title;
-  const detail=document.createElement('span');detail.textContent=p.description;
-  info.append(small,strong,detail);button.append(img,info);collection.append(button);
-  button.addEventListener('click',()=>{full.src=p.src;full.alt=p.alt;caption.textContent=p.title+' — '+p.description;if(typeof dialog.showModal==='function')dialog.showModal();else window.open(p.src,'_blank','noopener');});
- });
- section.append(heading,collection);grid.append(section);
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+const slides=ordered.map((p,index)=>{
+ const slide=document.createElement('article');slide.className='ccg-slide';slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label','Foto '+(index+1)+' de '+ordered.length);
+ const photoButton=document.createElement('button');photoButton.type='button';photoButton.className='ccg-slide-photo';photoButton.setAttribute('aria-label','Ampliar: '+p.title);
+ const img=document.createElement('img');img.src=p.src;img.alt=p.alt;img.loading=index===0?'eager':'lazy';img.decoding='async';photoButton.append(img);
+ photoButton.addEventListener('click',()=>{full.src=p.src;full.alt=p.alt;caption.textContent=p.title+' — '+p.description;if(typeof dialog.showModal==='function')dialog.showModal();else window.open(p.src,'_blank','noopener')});
+ const copy=document.createElement('div');copy.className='ccg-slide-copy';
+ const title=document.createElement('h3');title.textContent=p.title;
+ const poem=document.createElement('p');poem.textContent=p.description;
+ copy.append(title,poem);slide.append(photoButton,copy);track.append(slide);return slide;
 });
+let active=0;
+function show(n){
+ active=(n+ordered.length)%ordered.length;
+ track.style.transform='translateX(-'+active*100+'%)';
+ slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===active);slide.inert=i!==active;slide.setAttribute('aria-hidden',String(i!==active))});
+ live.textContent='Foto '+(active+1)+' de '+ordered.length+': '+ordered[active].title;
+}
+prev.addEventListener('click',()=>show(active-1));
+next.addEventListener('click',()=>show(active+1));
+carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();show(active-1)}if(event.key==='ArrowRight'){event.preventDefault();show(active+1)}});
+let x=0,y=0;
+viewport.addEventListener('touchstart',event=>{x=event.changedTouches[0].clientX;y=event.changedTouches[0].clientY},{passive:true});
+viewport.addEventListener('touchend',event=>{const dx=event.changedTouches[0].clientX-x,dy=event.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)show(active+(dx<0?1:-1))},{passive:true});
+viewport.append(track);carousel.append(prev,viewport,next,live);grid.append(carousel);
+show(0);
 })();
