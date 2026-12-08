@@ -18,7 +18,7 @@ function init(){
  const tabs=document.createElement('nav');tabs.className='ccp-tabs';tabs.setAttribute('aria-label','Escolher parceiro');
  const live=document.createElement('span');live.className='sr-only';live.setAttribute('role','status');live.setAttribute('aria-live','polite');
  const buttons=items.map((item,i)=>{
-  const title=item.querySelector('h3')?.textContent?.trim().replace(/\s+/g,' ')||'Parceiro '+(i+1);
+  const title=item.querySelector('h3')?.innerHTML?.replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,'').trim().replace(/\s+/g,' ')||'Parceiro '+(i+1);
   item.setAttribute('aria-label',title);
   const tab=document.createElement('button');tab.type='button';tab.textContent=title;tab.setAttribute('aria-label','Exibir '+title);
   tab.addEventListener('click',()=>show(i));tabs.append(tab);return tab;
