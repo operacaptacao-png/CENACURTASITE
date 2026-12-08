@@ -178,3 +178,59 @@
 @media (prefers-reduced-motion:reduce) {
  #galeria .ccg-slide-photo img {transition:none}
 }
+
+
+/* Parceiros como uma exposição editorial, não uma grade de pastas. */
+#parceiros.partners-page{min-height:100dvh;padding:clamp(100px,9vh,138px) clamp(20px,5.5vw,92px) 100px;display:flex;align-items:center}
+#parceiros .ccp-section{width:100%;max-width:1560px;margin:auto;display:grid;grid-template-columns:minmax(290px,.77fr) minmax(0,1.3fr);gap:clamp(35px,5vw,105px);align-items:center}
+#parceiros .ccp-heading{margin:0;align-self:center;gap:20px}
+#parceiros .ccp-heading h2{font-size:clamp(49px,5.6vw,91px)!important;line-height:.99!important;max-width:9.4ch}
+#parceiros .ccp-heading p{font-size:clamp(14px,1.25vw,17px);line-height:1.8;max-width:37ch}
+#parceiros .ccp-stage{min-width:0}
+#parceiros .ccp-viewport{overflow:hidden;min-width:0}
+#parceiros .ccp-grid{display:flex!important;grid-template-columns:none!important;gap:0!important;align-items:stretch;transition:transform .6s cubic-bezier(.24,.78,.22,1);will-change:transform}
+#parceiros .ccp-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex:0 0 100%;min-width:0;min-height:0!important;height:clamp(390px,57vh,570px);padding:clamp(32px,4vw,69px);transform:none!important;box-shadow:none!important;border-radius:0;gap:15px}
+#parceiros .ccp-card::before{content:"";position:absolute;right:-12%;top:-33%;width:73%;aspect-ratio:1;border:1px solid #ffffff2d;border-radius:50%;box-shadow:0 0 0 42px #ffffff08,0 0 0 92px #ffffff06;pointer-events:none;z-index:-1}
+#parceiros .ccp-card::after{content:"CENACURTA  /  CONEXÕES";position:absolute;bottom:23px;right:clamp(26px,3vw,50px);font-size:9px;font-weight:700;letter-spacing:.2em;color:#ffffff74;pointer-events:none}
+#parceiros .ccp-card:nth-child(1){background:#3c282b}
+#parceiros .ccp-card:nth-child(2){background:#985f4c}
+#parceiros .ccp-card:nth-child(3){background:#291f24}
+#parceiros .ccp-card:nth-child(4){background:#724b44}
+#parceiros .ccp-card:nth-child(5){background:#5c343f}
+#parceiros .ccp-type{font-family:var(--ui,Manrope,Arial,sans-serif);font-size:10px;letter-spacing:.21em;color:#ffccbb}
+#parceiros .ccp-card h3{position:relative;font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.045em!important;font-size:clamp(52px,5.8vw,100px)!important;line-height:.91!important;margin:auto 0 12px;max-width:11ch;color:#fff8f0}
+#parceiros .ccp-card p{position:relative;font-size:clamp(13px,1.15vw,16px);line-height:1.68;max-width:49ch;flex:none;margin:0 0 14px;color:#ffede1}
+#parceiros .ccp-card a{position:relative;margin:0 0 20px;max-width:330px;letter-spacing:.14em;color:#fff8f0}
+#parceiros .ccp-card a:hover{border-bottom-color:#fff}
+#parceiros .ccp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 12px;border-bottom:1px solid #7f534433}
+#parceiros .ccp-progress{font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:.03em;color:#4d302f;font-variant-numeric:tabular-nums}
+#parceiros .ccp-controls{display:flex;gap:10px}
+#parceiros .ccp-controls button{width:50px;height:50px;border:1px solid #9c685a;border-radius:0;background:transparent;color:#4d302f;font-size:25px;transition:background .2s,color .2s;cursor:pointer}
+#parceiros .ccp-controls button:hover,#parceiros .ccp-controls button:focus-visible{background:#4d302f;color:#fff7ef}
+#parceiros .ccp-tabs{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;padding-top:19px}
+#parceiros .ccp-tabs button{border:none;border-bottom:2px solid transparent;padding:8px 2px;background:none;font-family:var(--ui,Manrope,Arial,sans-serif);font-size:10px;letter-spacing:.015em;font-weight:750;color:#8d7067;cursor:pointer;transition:border-color .2s,color .2s}
+#parceiros .ccp-tabs button+button{margin-left:clamp(4px,.8vw,14px)}
+#parceiros .ccp-tabs button.is-active{border-color:#ab3538;color:#4d302f}
+#parceiros .ccp-tabs button:hover{color:#4d302f}
+@media(max-width:1050px){
+ #parceiros.partners-page{padding:125px 26px 112px;align-items:flex-start}
+ #parceiros .ccp-section{grid-template-columns:1fr;gap:30px}
+ #parceiros .ccp-heading h2{max-width:unset;font-size:clamp(55px,8vw,100px)!important}
+ #parceiros .ccp-heading p{max-width:70ch}
+ #parceiros .ccp-card{height:clamp(370px,46vh,500px)}
+}
+@media(max-width:600px){
+ #parceiros.partners-page{padding:105px 18px 110px}
+ #parceiros .ccp-section{gap:22px}
+ #parceiros .ccp-heading{gap:12px}
+ #parceiros .ccp-heading h2{font-size:clamp(43px,11vw,68px)!important;max-width:12ch}
+ #parceiros .ccp-heading p{font-size:13px;line-height:1.65}
+ #parceiros .ccp-card{height:clamp(365px,51vh,465px);padding:29px}
+ #parceiros .ccp-card h3{font-size:clamp(44px,10vw,67px)!important}
+ #parceiros .ccp-card p{font-size:12px;line-height:1.65}
+ #parceiros .ccp-card::after{display:none}
+ #parceiros .ccp-controls button{width:43px;height:43px}
+ #parceiros .ccp-tabs{gap:4px}
+ #parceiros .ccp-tabs button{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#parceiros .ccp-grid{transition:none}}
